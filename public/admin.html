@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Replicator — Dashboard</title><link rel="stylesheet" href="/styles.css?v=20260811-final3">
+<style>
+
+/* Global design system: consistent corner radius */
+:root {
+  --site-radius: 12px;
+}
+
+/* Cards, panels, forms, controls, dialogs, tables and interactive surfaces */
+:is(
+  .card, .panel, .box, .modal, .dialog, .drawer, .toast,
+  .container, .section, .order-card, .order, .order-row,
+  input, textarea, select, button,
+  .btn, .button, .search, .search-bar, .filters,
+  table, .table, .tabs, .tab, .notice, .alert,
+  .login-card, .welcome-card, .dashboard-card
+) {
+  border-radius: var(--site-radius) !important;
+}
+
+/* Preserve fully rounded status pills where the UI already intends that style. */
+:is(.pill, .badge, .status, .tag) {
+  border-radius: 999px !important;
+}
+
+/* Images inside rounded cards should follow the same shape. */
+:is(.card, .panel, .box, .order-card, .login-card, .welcome-card) > img:first-child {
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+}
+
+/* Avoid accidental double rounding on nested controls. */
+:is(.filters, .search-bar) input,
+:is(.filters, .search-bar) select {
+  border-radius: var(--site-radius) !important;
+}
+
+</style>
+<style>
+/* Admin tab/filter behavior */
+
+
+/* One consistent box radius throughout the UI */
+:root { --site-radius: 12px; }
+.card, .panel, .box, .order-card, .order, .empty-state,
+input, textarea, select, button, .btn, .button, .search-bar,
+.filters, .modal, .dialog, .notice, .alert, .tab {
+  border-radius: var(--site-radius) !important;
+}
+</style></head><body><header class="nav"><a class="brand" href="/">THE REPLICATOR</a><a class="admin-link" href="/order.html">Customer site</a></header><main class="dashboard"><section id="dash"><div class="dash-head"><div><div class="eyebrow">PRIVATE DASHBOARD</div><h1>Print orders</h1></div><button class="secondary" onclick="loadOrders()">↻ Refresh</button></div><div class="admin-tabs"><button class="tab active" onclick="setTab('all',this)">All Orders</button><button class="tab" onclick="setTab('active',this)">New / In Progress</button><button class="tab" onclick="setTab('completed',this)">Completed Orders</button><button class="tab" onclick="setTab('cancelled',this)">Cancelled Orders</button></div><div class="filters"><input id="search" placeholder="Search name, phone, order ID..." oninput="render()"><select id="filter" style="display:block" onchange="render()">
+<option>All statuses</option><option>New</option><option>Reviewing</option><option>Printing</option><option>Ready</option><option>Completed</option><option>Cancelled</option>
+</select></div><div id="orders"></div></section></main><script src="/admin.js?v=20260811-final3"></script></body></html>

@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#f5f5f2;--ink:#171717;--muted:#6d6d68;--line:#deded7;--card:#fff;--accent:#d9ff45;--accent2:#baf000}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}h1,h2{font-family:"Space Grotesk",sans-serif}h1{font-size:clamp(42px,7vw,78px);line-height:.94;letter-spacing:-.055em;margin:15px 0 24px}h1 span{color:#777}h2{margin:0;font-size:25px}.nav{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,5vw);background:#fff}.brand{font:700 21px "Space Grotesk";letter-spacing:-.04em;text-transform:uppercase;text-decoration:none;color:var(--ink)}.brand span{color:#777}.admin-link{color:var(--ink);font-size:14px;text-decoration:none}.hero{max-width:1180px;margin:0 auto;padding:90px 24px 70px;display:flex;justify-content:space-between;align-items:center}.hero-copy{max-width:730px}.eyebrow{font:700 12px "Space Grotesk";letter-spacing:.16em}.hero p{font-size:18px;line-height:1.6;color:var(--muted);max-width:580px}.chips{display:flex;gap:8px;margin-top:28px}.chips span,.status{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700}.cube{font-size:190px;line-height:1;transform:rotate(15deg);opacity:.9}.card{background:var(--card);border:1px solid var(--line);border-radius:22px}.form-card{max-width:900px;margin:0 auto 80px;padding:34px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.section-title>div{display:flex;gap:13px;align-items:center}.step{font:700 11px "Space Grotesk";background:var(--accent);padding:7px 8px;border-radius:8px}.section-title small{color:var(--muted)}.dropzone{border:2px dashed #cfcfc7;border-radius:17px;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:.2s}.dropzone:hover,.dropzone.drag{background:#fafde9;border-color:#222}.dropzone input{display:none}.upload-icon{font-size:32px;margin-bottom:10px}.dropzone strong{font:600 18px "Space Grotesk"}.dropzone span{color:var(--muted);font-size:13px;margin-top:7px}.details-title{margin-top:42px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}label{display:block;font-size:13px;font-weight:600}input,select,textarea{width:100%;margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px 14px;font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:#777}textarea{resize:vertical}.notice{background:#f4f5ed;border-radius:12px;padding:14px;margin:22px 0;font-size:12px;color:#5d5d56;line-height:1.5}.primary,.secondary{border:0;border-radius:11px;padding:14px 18px;font:700 14px "Space Grotesk";cursor:pointer}.primary{background:var(--ink);color:#fff;width:100%}.primary span{float:right}.primary:disabled{opacity:.6}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.inline{display:block;text-decoration:none;text-align:center;width:auto}.message{margin-top:12px;font-size:13px}.error{color:#a11}.success{text-align:center;padding:45px 15px}.success-icon{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 22px;font-size:30px;font-weight:700}.success h2{font-size:35px;margin:12px 0}.success p{color:var(--muted);max-width:480px;margin:0 auto 24px;line-height:1.6}.order-number{font:700 20px "Space Grotesk";border:1px solid var(--line);display:inline-block;padding:12px 18px;border-radius:10px;margin-bottom:25px}footer{text-align:center;color:#888;font-size:12px;padding:0 0 35px}.dashboard{max-width:1100px;margin:0 auto;padding:65px 24px}.login-card{max-width:500px;margin:70px auto;padding:35px}.login-card p{color:var(--muted);line-height:1.5}.dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.dash-head h1{font-size:55px;margin:10px 0 0}.filters{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:20px}.order{padding:24px;margin:15px 0}.order-top{display:flex;justify-content:space-between;gap:15px}.order-id{font:700 12px "Space Grotesk";margin-right:10px}.order-top h2{margin-top:12px}.order-top small{color:#888}.status{display:inline-block;background:var(--accent);border:0}.order-grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0;padding:18px 0;gap:20px}.order-grid b,.notes b{font-size:11px;text-transform:uppercase;letter-spacing:.1em}.order-grid p,.notes p{font-size:14px;line-height:1.5;color:#555}.notes{background:#f7f7f3;padding:14px;border-radius:10px}.notes p{margin-bottom:0}.order-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.order-actions select{width:170px;margin:0}.empty{padding:40px;text-align:center;color:#777}@media(max-width:700px){.hero{padding-top:55px}.cube{display:none}.grid,.filters,.order-grid{grid-template-columns:1fr}.form-card{margin:0 14px 60px;padding:22px}.dashboard{padding:40px 14px}.dash-head h1{font-size:42px}.order-top{display:block}.order-top small{display:block;margin-top:10px}.order-actions{flex-direction:column}.order-actions select{width:100%}.nav{padding:0 18px}}
+
+.auth-body{min-height:100vh}.auth-wrap{max-width:560px;margin:0 auto;padding:80px 20px}.auth-card{padding:38px}.auth-card h1{font-size:58px;margin:14px 0}.auth-card p{color:var(--muted);line-height:1.5}.auth-card label{margin:25px 0 20px}.login-email{background:#f4f5ed;border-radius:10px;padding:12px;font-size:13px;margin:18px 0}.back{border:0;background:none;margin:16px auto 0;display:block;cursor:pointer;color:#666}.auth-card .primary{margin-top:5px}
+
+.admin-tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:8px}.tab{border:0;background:transparent;padding:10px 14px;border-radius:9px;font:700 13px "Space Grotesk";cursor:pointer;color:#777}.tab.active{background:var(--ink);color:#fff}.price-line{font-weight:700;color:var(--ink)!important}.price-edit{display:flex;gap:6px;margin-top:8px}.price-edit input{margin:0;padding:9px;width:120px}.price-edit button{padding:9px 12px;font-size:12px}
+
+.welcome-actions{display:grid;gap:12px;margin-top:24px}
+.inline{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+.track-card{margin-top:1.5rem;padding:1.25rem;border:1px solid rgba(0,0,0,.1);border-radius:16px}.track-price{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding:1rem 0;border-top:1px solid var(--line);font-size:1rem}.track-price span{color:var(--muted)}.track-price strong{font-size:1.15rem}
+.track-steps{display:grid;gap:.7rem;margin-top:1.25rem}
+.track-step{display:flex;align-items:center;gap:.75rem;opacity:.45}
+.track-step.active{opacity:1}
+.track-step span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid currentColor}
+.track-updated{font-size:.85rem;opacity:.7;margin-top:1.25rem}
+
+.notes textarea{width:100%;margin-top:8px;box-sizing:border-box;resize:vertical}
+.notes .secondary{margin-top:8px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Consistent corner radius */
+:root{--radius:12px}
+.card,.form-card,.login-card,.auth-card,.track-card,.order{border-radius:var(--radius)}
+input,select,textarea,.primary,.secondary,.dropzone,.notes,.price-edit input,.price-edit button,.tab{border-radius:var(--radius)}
+.step{border-radius:var(--radius)}
+.filters.wide-search{display:grid;grid-template-columns:1fr}
+.filters.wide-search #filter{display:none}
+
+
+/* Global design system: consistent corner radius */
+:root {
+  --site-radius: 12px;
+}
+
+/* Cards, panels, forms, controls, dialogs, tables and interactive surfaces */
+:is(
+  .card, .panel, .box, .modal, .dialog, .drawer, .toast,
+  .container, .section, .order-card, .order, .order-row,
+  input, textarea, select, button,
+  .btn, .button, .search, .search-bar, .filters,
+  table, .table, .tabs, .tab, .notice, .alert,
+  .login-card, .welcome-card, .dashboard-card
+) {
+  border-radius: var(--site-radius) !important;
+}
+
+/* Preserve fully rounded status pills where the UI already intends that style. */
+:is(.pill, .badge, .status, .tag) {
+  border-radius: 999px !important;
+}
+
+/* Images inside rounded cards should follow the same shape. */
+:is(.card, .panel, .box, .order-card, .login-card, .welcome-card) > img:first-child {
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+}
+
+/* Avoid accidental double rounding on nested controls. */
+:is(.filters, .search-bar) input,
+:is(.filters, .search-bar) select {
+  border-radius: var(--site-radius) !important;
+}
+
+
+/* consistent site radius */
+:root { --site-radius: 12px; }
+.card,.panel,.box,.order-card,.order,.empty-state,
+input,textarea,select,button,.btn,.button,.search-bar,.filters,
+.modal,.dialog,.notice,.alert,.tab {
+  border-radius: var(--site-radius) !important;
+}
+
+
+/* FINAL UI SYSTEM: one consistent corner radius for all rectangular components */
+:root { --site-radius: 12px; }
+
+.card,
+.form-card,
+.login-card,
+.auth-card,
+.track-card,
+.order,
+.empty,
+.dropzone,
+.notice,
+.notes,
+.filters,
+input,
+select,
+textarea,
+button,
+.primary,
+.secondary,
+.tab,
+.step,
+.order-number,
+.login-email,
+.price-edit input,
+.price-edit button,
+.track-card,
+.welcome-actions .inline {
+  border-radius: var(--site-radius) !important;
+}
+
+/* The status badge and circular icons are intentionally not rectangular UI boxes. */
+.status,
+.success-icon,
+.track-step span {
+  border-radius: 999px !important;
+}
+
+/* All Orders: search + filter. Other tabs: search only, full width. */
+.filters { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+.filters.wide-search { grid-template-columns: 1fr; }
+.filters.wide-search #filter { display: none !important; }
+
+
+/* FINAL CLEAN UI RULES */
+:root { --site-radius: 12px; }
+
+.card,
+.form-card,
+.login-card,
+.auth-card,
+.track-card,
+.order,
+.empty,
+.dropzone,
+.notice,
+.notes,
+.filters,
+input,
+select,
+textarea,
+button,
+.primary,
+.secondary,
+.tab,
+.step,
+.order-number,
+.login-email,
+.price-edit input,
+.price-edit button,
+.welcome-actions .inline {
+  border-radius: var(--site-radius) !important;
+}
+
+.status,
+.success-icon,
+.track-step span,
+.chips span {
+  border-radius: 999px !important;
+}
+
+/* All Orders: search + status filter. Other tabs: search only. */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+}
+.filters.wide-search {
+  grid-template-columns: 1fr;
+}
+.filters #filter[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FINAL v3: admin filters */
+.filters { grid-template-columns: minmax(0, 1fr) 220px; }
+.filters.wide-search { grid-template-columns: minmax(0, 1fr); }
+.filters.wide-search #filter { display: none !important; }
+:root { --site-radius: 12px; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Replicator — Welcome</title>
+  <link rel="stylesheet" href="/styles.css">
+<style>
+
+/* Global design system: consistent corner radius */
+:root {
+  --site-radius: 12px;
+}
+
+/* Cards, panels, forms, controls, dialogs, tables and interactive surfaces */
+:is(
+  .card, .panel, .box, .modal, .dialog, .drawer, .toast,
+  .container, .section, .order-card, .order, .order-row,
+  input, textarea, select, button,
+  .btn, .button, .search, .search-bar, .filters,
+  table, .table, .tabs, .tab, .notice, .alert,
+  .login-card, .welcome-card, .dashboard-card
+) {
+  border-radius: var(--site-radius) !important;
+}
+
+/* Preserve fully rounded status pills where the UI already intends that style. */
+:is(.pill, .badge, .status, .tag) {
+  border-radius: 999px !important;
+}
+
+/* Images inside rounded cards should follow the same shape. */
+:is(.card, .panel, .box, .order-card, .login-card, .welcome-card) > img:first-child {
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+}
+
+/* Avoid accidental double rounding on nested controls. */
+:is(.filters, .search-bar) input,
+:is(.filters, .search-bar) select {
+  border-radius: var(--site-radius) !important;
+}
+
+</style>
+</head>
+<body class="auth-body">
+<header class="nav">
+  <a class="brand" href="/">THE REPLICATOR</a>
+</header>
+<main class="auth-wrap">
+  <section class="card auth-card">
+    <div class="eyebrow">THE REPLICATOR</div>
+    <h1>Welcome.</h1>
+    <p>Custom 3D printing, made simple.</p>
+    <div class="welcome-actions">
+      <a class="primary inline" href="/order.html">Place an order <span>→</span></a>
+      <a class="secondary inline" href="/track.html">Track My Order <span>→</span></a>
+      <a class="secondary inline" href="/admin-login.html">Admin login <span>→</span></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

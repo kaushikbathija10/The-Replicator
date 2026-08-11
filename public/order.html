@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Replicator — New Order</title><link rel="stylesheet" href="/styles.css"><style>
+
+/* Global design system: consistent corner radius */
+:root {
+  --site-radius: 12px;
+}
+
+/* Cards, panels, forms, controls, dialogs, tables and interactive surfaces */
+:is(
+  .card, .panel, .box, .modal, .dialog, .drawer, .toast,
+  .container, .section, .order-card, .order, .order-row,
+  input, textarea, select, button,
+  .btn, .button, .search, .search-bar, .filters,
+  table, .table, .tabs, .tab, .notice, .alert,
+  .login-card, .welcome-card, .dashboard-card
+) {
+  border-radius: var(--site-radius) !important;
+}
+
+/* Preserve fully rounded status pills where the UI already intends that style. */
+:is(.pill, .badge, .status, .tag) {
+  border-radius: 999px !important;
+}
+
+/* Images inside rounded cards should follow the same shape. */
+:is(.card, .panel, .box, .order-card, .login-card, .welcome-card) > img:first-child {
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+}
+
+/* Avoid accidental double rounding on nested controls. */
+:is(.filters, .search-bar) input,
+:is(.filters, .search-bar) select {
+  border-radius: var(--site-radius) !important;
+}
+
+</style>
+</head>
+<body><header class="nav"><a class="brand" href="/">THE REPLICATOR</a><a class="admin-link" href="/">Welcome</a></header>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow">CUSTOM 3D PRINTING</div><h1>Bring your<br><span>design to life.</span></h1><p>Upload your 3D model and submit a print request. We'll contact you to discuss it.</p><div class="chips"><span>STL</span><span>3MF</span><span>OBJ</span><span>STEP</span></div></div><div class="cube">⬡</div></section>
+<section class="card form-card"><div class="section-title"><div><span class="step">01</span><h2>Upload your design</h2></div><small>Max 50 MB</small></div>
+<form id="orderForm"><label class="dropzone" id="dropzone"><input id="design" name="design" type="file" accept=".stl,.3mf,.obj,.step,.stp,.zip" required><div class="upload-icon">↑</div><strong id="fileText">Drop your design here</strong><span>or click to browse · STL, 3MF, OBJ, STEP, ZIP</span></label>
+<div class="section-title details-title"><div><span class="step">02</span><h2>Your details</h2></div></div>
+<div class="grid"><label>Full name *<input name="name" required></label><label>Phone number *<input name="phone" required type="tel"></label><label>Email <input name="email" type="email"></label><label>Quantity *<input name="quantity" required type="number" min="1" value="1"></label><label>Material<select name="material"><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Not sure</option></select></label><label>Colour<input name="color"></label></div>
+<div class="section-title details-title"><div><span class="step">03</span><h2>Delivery address</h2></div></div>
+<label>Full address *<textarea name="address" rows="3" required placeholder="House/flat, street, area"></textarea></label>
+<div class="grid"><label>City *<input name="city" required></label><label>State *<input name="state" required></label><label>PIN code *<input name="pincode" required inputmode="numeric"></label></div>
+<label>Additional instructions<textarea name="notes" rows="4"></textarea></label><div class="notice"><b>No payment required.</b> This is an order request only.</div><button class="primary" type="submit" id="submitBtn">Submit print request <span>→</span></button><div id="message" class="message"></div></form></section></main><footer>© 2026 The Replicator · Custom 3D printing</footer>
+<script src="/app.js"></script></body></html>

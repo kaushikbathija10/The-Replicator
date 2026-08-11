@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Replicator — Track My Order</title>
+  <link rel="stylesheet" href="/styles.css">
+<style>
+
+/* Global design system: consistent corner radius */
+:root {
+  --site-radius: 12px;
+}
+
+/* Cards, panels, forms, controls, dialogs, tables and interactive surfaces */
+:is(
+  .card, .panel, .box, .modal, .dialog, .drawer, .toast,
+  .container, .section, .order-card, .order, .order-row,
+  input, textarea, select, button,
+  .btn, .button, .search, .search-bar, .filters,
+  table, .table, .tabs, .tab, .notice, .alert,
+  .login-card, .welcome-card, .dashboard-card
+) {
+  border-radius: var(--site-radius) !important;
+}
+
+/* Preserve fully rounded status pills where the UI already intends that style. */
+:is(.pill, .badge, .status, .tag) {
+  border-radius: 999px !important;
+}
+
+/* Images inside rounded cards should follow the same shape. */
+:is(.card, .panel, .box, .order-card, .login-card, .welcome-card) > img:first-child {
+  border-radius: var(--site-radius) var(--site-radius) 0 0;
+}
+
+/* Avoid accidental double rounding on nested controls. */
+:is(.filters, .search-bar) input,
+:is(.filters, .search-bar) select {
+  border-radius: var(--site-radius) !important;
+}
+
+</style>
+</head>
+<body class="auth-body">
+<header class="nav">
+  <a class="brand" href="/">THE REPLICATOR</a>
+  <a class="admin-link" href="/">Welcome</a>
+</header>
+<main class="auth-wrap">
+  <section class="card auth-card">
+    <div class="eyebrow">ORDER TRACKING</div>
+    <h1>Track your order.</h1>
+    <p>Enter the Order ID you received after placing your order.</p>
+    <form id="trackForm">
+      <label>Order ID
+        <input id="orderId" name="orderId" required placeholder="e.g. 3DP-123456" autocomplete="off">
+      </label>
+      <button class="primary" type="submit">Track My Order <span>→</span></button>
+    </form>
+    <div id="trackMessage" class="message"></div>
+    <div id="result"></div>
+  </section>
+</main>
+<script>
+const form = document.getElementById("trackForm");
+const input = document.getElementById("orderId");
+const message = document.getElementById("trackMessage");
+const result = document.getElementById("result");
+const params = new URLSearchParams(location.search);
+if (params.get("id")) input.value = params.get("id");
+
+function esc(s="") {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function render(data) {
+  const steps = ["New","Reviewing","Printing","Ready","Completed"];
+  const cancelled = data.status === "Cancelled";
+  const current = steps.indexOf(data.status);
+  result.innerHTML = `
+    <div class="track-card">
+      <div class="order-number">${esc(data.orderId)}</div>
+      <div class="track-price"><span>Expected Price</span><strong>${data.price == null ? "Not set yet" : "₹" + Number(data.price).toFixed(2)}</strong></div>
+      <h2>${esc(data.status)}</h2>
+      <p>Quantity: ${esc(String(data.quantity))} · Material: ${esc(data.material)}</p>
+      ${cancelled ? '<div class="message error">This order has been cancelled. Please contact us if you have questions. Contact us at +91 98458 02963.</div>' : `
+      <div class="track-steps">
+        ${steps.map((s,i) => `<div class="track-step ${i <= current ? 'active' : ''}">
+          <span>${i+1}</span><b>${s}</b>
+        </div>`).join("")}
+      </div>`}
+      <p class="track-updated">Last updated: ${new Date(data.updatedAt || data.createdAt).toLocaleString()}</p>
+    </div>`;
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  message.textContent = "";
+  result.innerHTML = "";
+  const id = input.value.trim();
+  if (!id) return;
+  try {
+    const res = await fetch("/api/orders/" + encodeURIComponent(id));
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Order not found.");
+    render(data);
+  } catch (err) {
+    message.textContent = err.message;
+    message.className = "message error";
+  }
+});
+</script>
+</body>
+</html>
